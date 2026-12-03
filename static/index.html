@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StageFlow — Gestion des stages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">S</span><span>Stage<span class="brand-accent">Flow</span></span></div>
+        <nav>
+          <a class="nav-link active" href="#dashboard"><span>▦</span> Tableau de bord</a>
+          <a class="nav-link" href="#stages"><span>▤</span> Tous les stages</a>
+          <a class="nav-link" href="/docs" target="_blank"><span>↗</span> Documentation API</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="api-status"><span class="status-dot"></span><div><strong>API opérationnelle</strong><small>SQLite · Local</small></div></div>
+          <div class="profile"><span class="avatar">MF</span><div><strong>Ministère FIE5</strong><small>Administrateur</small></div><span class="more">•••</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div class="mobile-brand brand"><span class="brand-mark">S</span><span>Stage<span class="brand-accent">Flow</span></span></div>
+          <div class="breadcrumb">Espace de gestion <span>/</span> <b>Tableau de bord</b></div>
+          <button class="icon-button" id="refresh-btn" title="Actualiser">↻</button>
+        </header>
+
+        <section class="hero">
+          <div><p class="eyebrow">ANNÉE ACADÉMIQUE 2026</p><h1>Bonjour, administrateur <span>✦</span></h1><p class="hero-subtitle">Suivez et pilotez les stages de vos étudiants en un seul endroit.</p></div>
+          <button class="primary-button" id="add-btn"><span>＋</span> Nouveau stage</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Statistiques">
+          <article class="stat-card"><div class="stat-icon blue">▤</div><div><p>Total des stages</p><strong id="total-count">—</strong><small class="trend positive">↑ Données actualisées</small></div></article>
+          <article class="stat-card"><div class="stat-icon purple">◷</div><div><p>En cours</p><strong id="active-count">—</strong><small>Stages actuellement actifs</small></div></article>
+          <article class="stat-card"><div class="stat-icon orange">✓</div><div><p>À venir</p><strong id="upcoming-count">—</strong><small>Débutent prochainement</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">⌁</div><div><p>Entreprises</p><strong id="company-count">—</strong><small>Partenaires d’accueil</small></div></article>
+        </section>
+
+        <section class="content-card" id="stages">
+          <div class="section-heading"><div><h2>Stages récents</h2><p>Consultez et gérez les stages enregistrés.</p></div><div class="toolbar"><div class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Rechercher un stage..." /></div><button class="filter-button" id="filter-btn">☷ <span>Filtrer</span></button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>ÉTUDIANT</th><th>ENTREPRISE</th><th>INTITULÉ DU STAGE</th><th>PÉRIODE</th><th>STATUT</th><th></th></tr></thead><tbody id="stages-body"><tr><td colspan="6" class="loading">Chargement des stages...</td></tr></tbody></table></div>
+          <div class="empty-state hidden" id="empty-state"><div>⌁</div><h3>Aucun stage trouvé</h3><p>Ajoutez un stage ou modifiez votre recherche.</p></div>
+        </section>
+        <footer><span>StageFlow · Gestion des stages</span><a href="/docs" target="_blank">API Swagger ↗</a></footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modal"><div class="modal"><button class="close-button" id="close-modal">×</button><p class="eyebrow">GESTION DES STAGES</p><h2 id="modal-title">Ajouter un stage</h2><p class="modal-subtitle">Renseignez les informations de l’étudiant et de son stage.</p><form id="stage-form"><div class="form-grid"><label>Nom de l’étudiant<input name="student_name" required placeholder="Ex. Alice Martin" /></label><label>Entreprise d’accueil<input name="company" required placeholder="Ex. Cloud Services" /></label><label class="full">Intitulé du stage<input name="title" required placeholder="Ex. Développement d'une API REST" /></label><label>Date de début<input name="start_date" type="date" required /></label><label>Date de fin<input name="end_date" type="date" required /></label></div><p class="form-error" id="form-error"></p><div class="form-actions"><button type="button" class="secondary-button" id="cancel-btn">Annuler</button><button type="submit" class="primary-button">Enregistrer le stage</button></div></form></div></div>
+    <div class="toast hidden" id="toast"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

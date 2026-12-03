@@ -5,6 +5,8 @@ import sqlite3
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Response, status
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, model_validator
 
 
@@ -39,6 +41,7 @@ app = FastAPI(
     description="API REST de gestion des stages étudiants.",
     version="1.0.0",
 )
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 def get_connection() -> sqlite3.Connection:
@@ -80,9 +83,9 @@ def row_to_stage(row: sqlite3.Row) -> Stage:
     )
 
 
-@app.get("/", tags=["health"])
-def read_root() -> dict[str, str]:
-    return {"message": "Stages API is running", "docs": "/docs"}
+@app.get("/", include_in_schema=False)
+def read_root() -> FileResponse:
+    return FileResponse("static/index.html")
 
 
 @app.get("/health", tags=["health"])

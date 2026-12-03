@@ -9,7 +9,9 @@ python -m pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-Documentation interactive : http://127.0.0.1:8000/docs
+Interface graphique : http://127.0.0.1:8000/
+
+Documentation interactive Swagger : http://127.0.0.1:8000/docs
 
 ## Endpoints
 
