@@ -6,3 +6,5 @@
 .row-action{border:1px solid #e7eaf1;background:#fff;border-radius:6px;padding:6px 8px;color:#69748c;font:600 10px 'DM Sans';cursor:pointer}
 .row-action:hover{border-color:#4169e1;color:#4169e1}
 .row-action.delete:hover{border-color:#e66a75;color:#d7505d}
+.main-content.list-only .hero,.main-content.list-only .stats-grid{display:none}
+.main-content.list-only .content-card{margin-top:42px}
