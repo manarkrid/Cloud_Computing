@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/fixes.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -15,7 +16,7 @@
         <div class="brand"><span class="brand-mark">S</span><span>Stage<span class="brand-accent">Flow</span></span></div>
         <nav>
           <a class="nav-link active" href="#dashboard"><span>▦</span> Tableau de bord</a>
-          <a class="nav-link" href="#stages"><span>▤</span> Tous les stages</a>
+          <a class="nav-link" id="all-stages-link" href="#stages"><span>▤</span> Tous les stages</a>
           <a class="nav-link" href="/docs" target="_blank"><span>↗</span> Documentation API</a>
         </nav>
         <div class="sidebar-bottom">

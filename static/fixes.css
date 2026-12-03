@@ -1,0 +1,8 @@
+.toolbar{position:relative}
+.filter-menu{position:absolute;right:0;top:44px;background:#fff;border:1px solid #e7eaf1;border-radius:10px;padding:6px;box-shadow:0 12px 30px #17213a1c;z-index:3;min-width:145px}
+.filter-menu button{display:block;width:100%;border:0;background:#fff;text-align:left;border-radius:6px;padding:9px 10px;color:#69748c;font:600 11px 'DM Sans';cursor:pointer}
+.filter-menu button:hover{background:#edf1ff;color:#4169e1}
+.row-actions{display:flex;gap:6px}
+.row-action{border:1px solid #e7eaf1;background:#fff;border-radius:6px;padding:6px 8px;color:#69748c;font:600 10px 'DM Sans';cursor:pointer}
+.row-action:hover{border-color:#4169e1;color:#4169e1}
+.row-action.delete:hover{border-color:#e66a75;color:#d7505d}
